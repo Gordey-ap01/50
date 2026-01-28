@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДК Авиастроителей | Комсомольск-на-Амуре</title>
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --navy-deep: #051024;
+            --navy-light: #0f2245;
+            --gold: #D4AF37;
+            --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            --transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--navy-deep);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Фон с обновленной ссылкой */
+        .bg-fixed-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-color: var(--navy-deep); /* Цвет заглушка */
+        }
+
+        .bg-image {
+            width: 100%;
+            height: 100%;
+            /* Новое фото зала */
+            background: url('https://images.unsplash.com/photo-1596522354195-e84e9c0a5d7e?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            animation: slowZoom 60s infinite alternate linear;
+            filter: grayscale(0.6) brightness(0.4); 
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(5, 16, 36, 0.85) 0%, rgba(5, 16, 36, 0.98) 100%);
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.15); }
+        }
+
+        /* Типографика */
+        .font-serif-title { font-family: 'Playfair Display', serif; }
+        .text-gold { color: var(--gold); }
+        .text-gold-gradient {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Хедер */
+        header {
+            background: rgba(5, 16, 36, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* Карточки */
+        .card-style {
+            background: rgba(15, 34, 69, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card-style:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: rgba(15, 34, 69, 0.9);
+        }
+
+        /* Кнопки */
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #051024;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        .btn-gold:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            transition: var(--transition);
+        }
+        .btn-outline:hover { background: var(--gold); color: #051024; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Фон -->
+    <div class="bg-fixed-container">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Хедер -->
+    <header class="fixed w-full z-50">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border border-gold/50 flex items-center justify-center bg-navy-light group-hover:border-gold transition-colors">
+                    <i class="fa-solid fa-feather text-gold text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif-title text-xl text-gold-gradient leading-none font-bold">Авиастроителей</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Дворец Культуры</span>
+                </div>
+            </a>
+            
+            <nav class="hidden lg:flex space-x-6">
+                <a href="#afisha" class="text-xs uppercase tracking-widest hover:text-gold transition-colors font-bold text-gold">Афиша</a>
+                <a href="#collectives" class="text-xs uppercase tracking-widest hover:text-gold transition-colors">Коллективы</a>
+                <a href="#halls" class="text-xs uppercase tracking-widest hover:text-gold transition-colors">Залы</a>
+                <a href="#education" class="text-xs uppercase tracking-widest hover:text-gold transition-colors">Образование</a>
+                <a href="#about" class="text-xs uppercase tracking-widest hover:text-gold transition-colors">О нас</a>
+                <a href="#contacts" class="text-xs uppercase tracking-widest hover:text-gold transition-colors">Контакты</a>
+            </nav>
+
+            <button class="lg:hidden text-gold text-2xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- СЕКЦИЯ 1: АФИША (Главный экран) -->
+    <section id="afisha" class="pt-28 pb-20 px-6 min-h-screen flex flex-col relative">
+        <div class="container mx-auto flex-grow">
+            <!-- Заголовок -->
+            <div class="text-center mb-12 animate-[fadeIn_1s_ease-out]">
+                <p class="text-gold uppercase tracking-[0.3em] text-sm mb-2">Комсомольск-на-Амуре</p>
+                <h1 class="font-serif-title text-5xl md:text-7xl mb-4 text-white">Афиша <span class="text-gold-gradient">Событий</span></h1>
+            </div>
+
+            <!-- Сетка событий -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Событие 1 -->
+                <div class="card-style flex flex-col group">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-gold text-navy-deep font-bold px-3 py-1 rounded text-sm z-10">24 ОКТ</div>
+                        <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=80&w=800" alt="Джаз" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-xs text-gold uppercase tracking-widest mb-2">Концерт</div>
+                        <h3 class="font-serif-title text-2xl mb-4 group-hover:text-gold transition-colors">Осенний Джаз</h3>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">Вечер живой музыки с лучшими джазовыми коллективами края.</p>
+                        <button class="btn-outline w-full py-2 rounded uppercase text-xs font-bold tracking-widest">Купить билет</button>
+                    </div>
+                </div>
+
+                <!-- Событие 2 -->
+                <div class="card-style flex flex-col group">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-gold text-navy-deep font-bold px-3 py-1 rounded text-sm z-10">05 НОЯ</div>
+                        <img src="https://images.unsplash.com/photo-1503095392213-2e2427566184?auto=format&fit=crop&q=80&w=800" alt="Театр" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-xs text-gold uppercase tracking-widest mb-2">Театр</div>
+                        <h3 class="font-serif-title text-2xl mb-4 group-hover:text-gold transition-colors">Сон в летнюю ночь</h3>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">Премьера спектакля театральной студии «Маска».</p>
+                        <button class="btn-outline w-full py-2 rounded uppercase text-xs font-bold tracking-widest">Купить билет</button>
+                    </div>
+                </div>
+
+                <!-- Событие 3 -->
+                <div class="card-style flex flex-col group">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-gold text-navy-deep font-bold px-3 py-1 rounded text-sm z-10">12 НОЯ</div>
+                        <img src="https://images.unsplash.com/photo-1514525253440-b393335a894c?auto=format&fit=crop&q=80&w=800" alt="Концерт" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-xs text-gold uppercase tracking-widest mb-2">Фестиваль</div>
+                        <h3 class="font-serif-title text-2xl mb-4 group-hover:text-gold transition-colors">Народные Узоры</h3>
+                        <p class="text-gray-400 text-sm mb-6 flex-grow">Большой отчетный концерт хореографических ансамблей.</p>
+                        <button class="btn-outline w-full py-2 rounded uppercase text-xs font-bold tracking-widest">Купить билет</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block text-gold border-b border-gold pb-1 hover:text-white hover:border-white transition-all text-sm uppercase tracking-widest">Смотреть всю афишу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ 2: КОЛЛЕКТИВЫ -->
+    <section id="collectives" class="py-20 px-6 bg-navy-light/30">
+        <div class="container mx-auto">
+            <div class="flex items-end justify-between mb-12">
+                <div>
+                    <h2 class="font-serif-title text-4xl text-white">Наши <span class="text-gold">Коллективы</span></h2>
+                    <div class="h-1 w-20 bg-gold mt-2"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Коллектив 1 -->
+                <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Танцы">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-4 w-full">
+                        <h3 class="font-serif-title text-lg font-bold">Ансамбль «Радуга»</h3>
+                        <p class="text-xs text-gold uppercase tracking-wider">Хореография</p>
+                    </div>
+                </div>
+                 <!-- Коллектив 2 -->
+                 <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1525926477800-7a3be58cb53d?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Вокал">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-4 w-full">
+                        <h3 class="font-serif-title text-lg font-bold">Хор «Вдохновение»</h3>
+                        <p class="text-xs text-gold uppercase tracking-wider">Вокал</p>
+                    </div>
+                </div>
+                 <!-- Коллектив 3 -->
+                 <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1477936821694-ec4233a9a1a0?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Театр">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-4 w-full">
+                        <h3 class="font-serif-title text-lg font-bold">Студия «Маска»</h3>
+                        <p class="text-xs text-gold uppercase tracking-wider">Театр</p>
+                    </div>
+                </div>
+                 <!-- Коллектив 4 -->
+                 <div class="group relative overflow-hidden rounded-xl aspect-[3/4] cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1465847733345-d3e72b1e77c4?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-110" alt="Оркестр">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-4 w-full">
+                        <h3 class="font-serif-title text-lg font-bold">Оркестр «Симфония»</h3>
+                        <p class="text-xs text-gold uppercase tracking-wider">Музыка</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ 3: ЗАЛЫ И УСЛУГИ -->
+    <section id="halls" class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="font-serif-title text-4xl text-white mb-10 text-center">Залы и <span class="text-gold">Услуги</span></h2>
+            
+            <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                <div class="rounded-xl overflow-hidden border border-gold/30">
+                    <img src="https://images.unsplash.com/photo-1596522354195-e84e9c0a5d7e?auto=format&fit=crop&q=80&w=800" alt="Большой Зал" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h3 class="font-serif-title text-3xl mb-4 text-gold">Большой Концертный Зал</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Идеальная площадка для проведения концертов, форумов и торжественных мероприятий. Вместимость 800 мест, профессиональное световое и звуковое оборудование.
+                    </p>
+                    <ul class="text-sm text-gray-400 mb-8 space-y-2">
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Проекционный экран 12x8м</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> Звуковая система L-Acoustics</li>
+                        <li><i class="fa-solid fa-check text-gold mr-2"></i> 4 гримерные комнаты</li>
+                    </ul>
+                    <a href="#" class="btn-gold py-3 px-8 rounded">Узнать стоимость</a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-style p-6 text-center">
+                    <i class="fa-solid fa-glass-cheers text-4xl text-gold mb-4"></i>
+                    <h4 class="font-serif-title text-xl mb-2">Банкетный Зал</h4>
+                    <p class="text-sm text-gray-400">Для свадеб и корпоративов до 100 человек.</p>
+                </div>
+                <div class="card-style p-6 text-center">
+                    <i class="fa-solid fa-microphone text-4xl text-gold mb-4"></i>
+                    <h4 class="font-serif-title text-xl mb-2">Студия Звукозаписи</h4>
+                    <p class="text-sm text-gray-400">Профессиональная запись вокала и инструментов.</p>
+                </div>
+                <div class="card-style p-6 text-center">
+                    <i class="fa-solid fa-camera text-4xl text-gold mb-4"></i>
+                    <h4 class="font-serif-title text-xl mb-2">Фотостудия</h4>
+                    <p class="text-sm text-gray-400">Аренда локаций для фотосессий.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ 4: ОБРАЗОВАНИЕ -->
+    <section id="education" class="py-20 px-6 bg-gradient-to-r from-navy-light to-navy-deep border-y border-gold/10">
+        <div class="container mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <p class="text-gold uppercase tracking-widest text-sm mb-2">Детям и взрослым</p>
+                <h2 class="font-serif-title text-4xl text-white mb-6">Творческое <span class="text-gold-gradient">Образование</span></h2>
+                <p class="text-gray-300 mb-6">
+                    Мы открываем набор в творческие студии на новый сезон. Развивайте таланты под руководством опытных педагогов.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center flex-shrink-0 text-gold text-xl font-serif-title font-bold">01</div>
+                        <div>
+                            <h4 class="font-bold">Раннее развитие</h4>
+                            <p class="text-sm text-gray-400">Для детей от 3 до 6 лет. Ритмика, рисование, пение.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center flex-shrink-0 text-gold text-xl font-serif-title font-bold">02</div>
+                        <div>
+                            <h4 class="font-bold">Школа искусств</h4>
+                            <p class="text-sm text-gray-400">Профессиональная подготовка: хореография, вокал, актерское мастерство.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-outline mt-8 py-3 px-8 rounded uppercase text-xs font-bold tracking-widest">Записаться</button>
+            </div>
+            <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&q=80&w=400" class="rounded-lg translate-y-8 border border-gold/20" alt="Дети">
+                <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&q=80&w=400" class="rounded-lg border border-gold/20" alt="Танцы">
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ 5: О НАС -->
+    <section id="about" class="py-20 px-6 text-center">
+        <div class="container mx-auto max-w-3xl">
+            <i class="fa-solid fa-feather text-5xl text-gold mb-6 inline-block"></i>
+            <h2 class="font-serif-title text-4xl mb-6">Дворец с Историей</h2>
+            <p class="text-gray-300 leading-relaxed text-lg mb-8">
+                Дворец Культуры Авиастроителей — это сердце культурной жизни Комсомольска-на-Амуре. Открытый в 1963 году, дворец стал домом для десятков творческих коллективов. Мы сохраняем традиции авиастроения и искусства, объединяя поколения в стенах нашего легендарного здания.
+            </p>
+            <div class="flex justify-center gap-10 text-center">
+                <div>
+                    <span class="block text-4xl font-serif-title text-gold font-bold">60+</span>
+                    <span class="text-xs uppercase text-gray-400 tracking-widest">Лет истории</span>
+                </div>
+                <div>
+                    <span class="block text-4xl font-serif-title text-gold font-bold">30+</span>
+                    <span class="text-xs uppercase text-gray-400 tracking-widest">Коллективов</span>
+                </div>
+                <div>
+                    <span class="block text-4xl font-serif-title text-gold font-bold">2000</span>
+                    <span class="text-xs uppercase text-gray-400 tracking-widest">Мероприятий</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ 6: КОНТАКТЫ (Подвал) -->
+    <footer id="contacts" class="bg-[#020817] border-t border-gold/20 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fa-solid fa-feather text-gold text-2xl"></i>
+                        <span class="font-serif-title text-2xl text-white">Авиастроителей</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Ждем вас на наших мероприятиях! Касса работает ежедневно с 10:00 до 19:00.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-gold font-bold uppercase tracking-widest mb-6">Контакты</h4>
+                    <ul class="space-y-4 text-sm text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-gold"></i>
+                            г. Комсомольск-на-Амуре,<br>ул. Калинина, 7
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-gold"></i>
+                            <a href="tel:+74217229988" class="hover:text-gold transition">+7 (4217) 22-99-88</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gold"></i>
+                            info@dk-avia.ru
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-gold font-bold uppercase tracking-widest mb-6">Мы в соцсетях</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold hover:text-black flex items-center justify-center transition-colors border border-white/10">
+                            <i class="fa-brands fa-vk"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold hover:text-black flex items-center justify-center transition-colors border border-white/10">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold hover:text-black flex items-center justify-center transition-colors border border-white/10">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center border-t border-white/5 pt-8 text-xs text-gray-500 uppercase tracking-widest">
+                &copy; 2024 Дворец Культуры Авиастроителей. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
